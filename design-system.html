@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avelia Health Design System & Site Architecture</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Avelia Health Design System">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health">
+      </a>
+
+      <nav class="main-nav" aria-label="Design system sections">
+        <a href="#direction">Direction</a>
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#components">Components</a>
+        <a href="#architecture">Architecture</a>
+        <a href="assets.html">Brand assets</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language preview">
+          <button type="button" data-lang="EN" aria-pressed="true">EN</button>
+          <button type="button" data-lang="FR" aria-pressed="false">FR</button>
+        </div>
+        <a href="#architecture" class="btn-primary">View blueprint</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Opening Workbench Header (Opens directly into live design system) -->
+    <section class="workbench-intro">
+      <div class="container">
+        <div class="intro-top">
+          <h1>Avelia Health Design System</h1>
+          <p class="intro-copy">Visual foundation, interactive UI components, and full website architecture for Canada's private preventive healthcare network, synthesized from your three reference directions.</p>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-stage-bar">
+            <p class="stage-title">Brand mark and surface contrast check</p>
+            <div class="segmented" role="tablist" aria-label="Logo surface variants">
+              <button type="button" role="tab" aria-selected="true" data-logo-mode="primary">Primary light</button>
+              <button type="button" role="tab" aria-selected="false" data-logo-mode="dark">Deep Pine dark</button>
+              <button type="button" role="tab" aria-selected="false" data-logo-mode="icon">Icon mark</button>
+            </div>
+          </div>
+          <div class="logo-canvas">
+            <div class="logo-preview-area" id="logoPreviewArea">
+              <img id="logoPreviewImg" src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health primary logo">
+            </div>
+            <div class="logo-notes">
+              <h3 id="logoModeHeading">Primary horizontal lockup</h3>
+              <p id="logoModeDesc">Used across light headers, patient documentation, and clinic signage. Deep Pine anchors authority while Clinical Sage and the Maple Terracotta accent add warmth.</p>
+              <ul class="logo-meta-list">
+                <li><strong>Bilingual pairing:</strong> Avelia Health (EN) / Avelia Santé (FR)</li>
+                <li><strong>Tagline:</strong> Precision care, deeply human.</li>
+                <li><strong>Minimum width:</strong> 140px desktop header, 32px icon mark</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Synthesis from the 3 Uploaded References -->
+    <section class="ds-section" id="direction">
+      <div class="container">
+        <div class="section-head">
+          <h2>Visual direction synthesized from your references</h2>
+          <p>We combined the strongest functional and aesthetic qualities from all three inspirations while eliminating visual clutter.</p>
+        </div>
+
+        <div class="synthesis-grid">
+          <article class="synthesis-item">
+            <h3>CliniCore clinical structure</h3>
+            <p>Adopted the clear 4-column utility strip under the hero, selectable two-column medical departments, clean specialist portraits, and expandable FAQ pattern.</p>
+          </article>
+          <article class="synthesis-item">
+            <h3>Patholab teal authority and packages</h3>
+            <p>Elevated the teal diagnostic palette into a deeper, more refined Canadian forest teal paired with tabbed healthcare memberships and a structured dark footer.</p>
+          </article>
+          <article class="synthesis-item">
+            <h3>Meditalk modern depth and restraint</h3>
+            <p>Brought in generous architectural whitespace, oversized geometric display typography, calm dark brand stages, and clean tabular health metrics for MyAvelia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="ds-section" id="colors">
+      <div class="container">
+        <div class="section-head">
+          <h2>Color system</h2>
+          <p>Click any swatch to copy its HEX code. Every primary text pairing meets WCAG AA contrast across light and dark surfaces.</p>
+        </div>
+
+        <div class="color-group">
+          <h3 class="group-label">Brand core and accents</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-card" data-hex="#0F3D3E" data-token="--color-primary">
+              <div class="swatch-fill" style="background-color: #0F3D3E;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Deep Pine</span>
+                <span class="swatch-hex tabular">#0F3D3E · 12.1:1 on white</span>
+                <span class="swatch-role">Primary headings, dark stages, footer</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#2A8C82" data-token="--color-secondary">
+              <div class="swatch-fill" style="background-color: #2A8C82;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Clinical Sage</span>
+                <span class="swatch-hex tabular">#2A8C82 · Secondary</span>
+                <span class="swatch-role">Interactive highlights, links, icons</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#D96B43" data-token="--color-accent">
+              <div class="swatch-fill" style="background-color: #D96B43;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Maple Terracotta</span>
+                <span class="swatch-hex tabular">#D96B43 · Primary CTA</span>
+                <span class="swatch-role">Book Appointment button, warm accent</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#E6F3F1" data-token="--color-accent-soft">
+              <div class="swatch-fill" style="background-color: #E6F3F1;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Pale Eucalyptus</span>
+                <span class="swatch-hex tabular">#E6F3F1 · Soft tint</span>
+                <span class="swatch-role">Highlighted rows, calm callout surfaces</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <h3 class="group-label">Neutrals and surfaces</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-card" data-hex="#F8FAF9" data-token="--color-bg">
+              <div class="swatch-fill" style="background-color: #F8FAF9;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Alabaster</span>
+                <span class="swatch-hex tabular">#F8FAF9 · Page canvas</span>
+                <span class="swatch-role">Primary page background</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#FFFFFF" data-token="--color-surface">
+              <div class="swatch-fill" style="background-color: #FFFFFF;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Pure White</span>
+                <span class="swatch-hex tabular">#FFFFFF · Elevated surface</span>
+                <span class="swatch-role">Cards, forms, interactive panels</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#142124" data-token="--color-text-primary">
+              <div class="swatch-fill" style="background-color: #142124;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Slate Ink</span>
+                <span class="swatch-hex tabular">#142124 · 16.4:1 on white</span>
+                <span class="swatch-role">Primary body copy and inputs</span>
+              </div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#4D5E62" data-token="--color-text-secondary">
+              <div class="swatch-fill" style="background-color: #4D5E62;"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Muted Slate</span>
+                <span class="swatch-hex tabular">#4D5E62 · 6.7:1 on white</span>
+                <span class="swatch-role">Secondary copy, metadata, labels</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="ds-section" id="typography">
+      <div class="container">
+        <div class="section-head">
+          <h2>Typography and scale discipline</h2>
+          <p>Two Google Fonts paired with strict three-size body hierarchy below the hero so every page reads effortlessly.</p>
+        </div>
+
+        <div class="type-grid">
+          <div class="type-families">
+            <div class="font-specimen-block">
+              <p class="font-sample-lg font-sample-heading">Plus Jakarta Sans</p>
+              <p class="font-meta">Display and section headings. Weights 600 and 700 with tight display tracking (-0.02em to -0.03em).</p>
+            </div>
+            <div class="font-specimen-block">
+              <p class="font-sample-lg font-sample-body">Inter</p>
+              <p class="font-meta">Body copy, forms, navigation, and tabular numbers (tabular-nums) for prices, lab values, and schedules.</p>
+            </div>
+          </div>
+
+          <div class="type-scale-table">
+            <div class="scale-row">
+              <div class="scale-meta tabular">
+                <strong>Hero Display</strong>
+                clamp(2.5rem, 4.6vw, 3.75rem)
+              </div>
+              <p class="specimen-display">Precision care across Canada</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta tabular">
+                <strong>Section Heading</strong>
+                28px · 1.75rem · Bold
+              </div>
+              <p class="specimen-heading">Preventive care built around your family</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta tabular">
+                <strong>Body &amp; Controls</strong>
+                16px · 1rem · Regular / SemiBold
+              </div>
+              <p class="specimen-body">Same-week consultations, on-site diagnostics, and 24-hour digital lab results inside MyAvelia across Toronto, Montreal, Ottawa, Vancouver, and Calgary.</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta tabular">
+                <strong>Small &amp; Metadata</strong>
+                14px · 0.875rem · Regular / Medium
+              </div>
+              <p class="specimen-sm tabular">Mon to Sat, 07:30 to 20:00 · 1-800-555-2835 · PHIPA &amp; Law 25 compliant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Component Library -->
+    <section class="ds-section" id="components">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive component specimens</h2>
+          <p>Test the core UI patterns that power appointment booking, department discovery, memberships, and MyAvelia.</p>
+        </div>
+
+        <div class="component-stack">
+          <!-- 1. Appointment Finder -->
+          <div class="component-panel">
+            <div class="panel-header">
+              <h3>Smart appointment finder</h3>
+              <p>Primary conversion bar placed directly below the hero</p>
+            </div>
+            <form class="finder-bar" id="finderForm">
+              <div class="field-group">
+                <label for="finderCity">City</label>
+                <select id="finderCity" class="field-control">
+                  <option>Toronto</option>
+                  <option>Montreal</option>
+                  <option>Ottawa</option>
+                  <option>Vancouver</option>
+                  <option>Calgary</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="finderSpecialty">Specialty or service</label>
+                <select id="finderSpecialty" class="field-control">
+                  <option>Family Medicine</option>
+                  <option>Cardiology</option>
+                  <option>Pediatrics</option>
+                  <option>Diagnostics &amp; Blood Lab</option>
+                  <option>Dermatology</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="finderMode">Visit type</label>
+                <select id="finderMode" class="field-control">
+                  <option>In-clinic</option>
+                  <option>Virtual video</option>
+                </select>
+              </div>
+              <div class="field-group" style="justify-content: flex-end;">
+                <button type="submit" class="btn-primary">Check availability</button>
+              </div>
+            </form>
+            <p class="finder-feedback" id="finderFeedback" aria-live="polite"></p>
+          </div>
+
+          <!-- 2. Selectable Medical Departments -->
+          <div class="component-panel">
+            <div class="panel-header">
+              <h3>Interactive medical departments</h3>
+              <p>Click any specialty to inspect its clinical scope</p>
+            </div>
+            <div class="dept-grid">
+              <button type="button" class="dept-row" data-dept="Family Medicine" aria-pressed="true">
+                <span class="dept-name">Family Medicine</span>
+                <span class="dept-meta tabular">Next-day visits</span>
+              </button>
+              <button type="button" class="dept-row" data-dept="Cardiology" aria-pressed="false">
+                <span class="dept-name">Cardiology</span>
+                <span class="dept-meta tabular">ECG &amp; Echo on-site</span>
+              </button>
+              <button type="button" class="dept-row" data-dept="Pediatrics" aria-pressed="false">
+                <span class="dept-name">Pediatrics</span>
+                <span class="dept-meta tabular">Same-week care</span>
+              </button>
+              <button type="button" class="dept-row" data-dept="Dermatology" aria-pressed="false">
+                <span class="dept-name">Dermatology</span>
+                <span class="dept-meta tabular">Screening &amp; treatment</span>
+              </button>
+              <button type="button" class="dept-row" data-dept="Diagnostics & Imaging" aria-pressed="false">
+                <span class="dept-name">Diagnostics &amp; Imaging</span>
+                <span class="dept-meta tabular">24h digital results</span>
+              </button>
+              <button type="button" class="dept-row" data-dept="Mental Health" aria-pressed="false">
+                <span class="dept-name">Mental Health</span>
+                <span class="dept-meta tabular">In-clinic &amp; virtual</span>
+              </button>
+            </div>
+            <div class="dept-detail">
+              <p id="deptDetailText">Dedicated family physicians for preventive check-ups, chronic care, and same-week visits across all 8 Canadian clinics.</p>
+              <button type="button" class="btn-secondary">Book consultation</button>
+            </div>
+          </div>
+
+          <!-- 3. Memberships Toggle & Pricing -->
+          <div class="component-panel">
+            <div class="panel-header">
+              <h3>Avelia Memberships</h3>
+              <div class="segmented" role="tablist" aria-label="Membership audience">
+                <button type="button" role="tab" aria-selected="true" data-plan-audience="individual">Individuals &amp; families</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-audience="business">For employers</button>
+              </div>
+            </div>
+            <div class="plans-grid" id="plansGrid"></div>
+          </div>
+
+          <!-- 4. Actions & MyAvelia Data Strip -->
+          <div class="controls-split">
+            <div class="component-panel">
+              <div class="panel-header">
+                <h3>Button hierarchy</h3>
+                <p>One primary CTA per section</p>
+              </div>
+              <div class="button-showcase">
+                <button type="button" class="btn-primary">Book appointment</button>
+                <button type="button" class="btn-secondary">Explore clinics</button>
+                <button type="button" class="btn-subtle">MyAvelia login</button>
+              </div>
+            </div>
+
+            <div class="component-panel">
+              <div class="panel-header">
+                <h3>MyAvelia digital health metrics</h3>
+                <p>Tabular numbers without decorative clutter</p>
+              </div>
+              <div class="portal-strip">
+                <div class="metric-cell">
+                  <p class="metric-value tabular">24h</p>
+                  <p class="metric-label">Average lab turnaround</p>
+                </div>
+                <div class="metric-cell">
+                  <p class="metric-value tabular">8</p>
+                  <p class="metric-label">Canadian clinic hubs</p>
+                </div>
+                <div class="metric-cell">
+                  <p class="metric-value tabular">4.9 / 5</p>
+                  <p class="metric-label">Verified patient rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Direction Hero Preview -->
+    <section class="ds-section" id="preview">
+      <div class="container">
+        <div class="section-head">
+          <h2>Opening screen visual preview</h2>
+          <p>Preview of how the Deep Pine atmosphere, Maple Terracotta primary CTA, and CliniCore-style utility bar work together above the fold.</p>
+        </div>
+
+        <div class="hero-preview-frame">
+          <div class="hero-preview-nav">
+            <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+            <div class="hero-preview-links">
+              <span>Services</span>
+              <span>Memberships</span>
+              <span>Doctors</span>
+              <span>Locations</span>
+              <span>For Employers</span>
+            </div>
+            <button type="button" class="btn-primary">Book appointment</button>
+          </div>
+          <div class="hero-preview-stage">
+            <h3>Modern private healthcare without the wait</h3>
+            <p>Preventive medicine, specialist clinics, and 24-hour digital lab results across Toronto, Montreal, Ottawa, Vancouver, and Calgary.</p>
+            <button type="button" class="btn-primary">Book your first visit</button>
+          </div>
+          <div class="hero-preview-utility">
+            <div class="utility-cell">
+              <strong>Clinic hours</strong>
+              <span class="tabular">Mon to Sat, 07:30 to 20:00</span>
+            </div>
+            <div class="utility-cell">
+              <strong>Patient care line</strong>
+              <span class="tabular">1-800-555-2835 (EN / FR)</span>
+            </div>
+            <div class="utility-cell">
+              <strong>8 Canadian locations</strong>
+              <span>Find your nearest clinic</span>
+            </div>
+            <div class="utility-cell">
+              <strong>MyAvelia portal</strong>
+              <span>View lab results &amp; prescriptions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Website Architecture -->
+    <section class="ds-section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <h2>Complete website architecture</h2>
+          <p>Click any homepage section below to inspect its layout pattern, component composition, and conversion objective.</p>
+        </div>
+
+        <div class="architecture-layout">
+          <div class="sitemap-list" id="sitemapList" role="tablist" aria-label="Homepage section blueprint"></div>
+
+          <aside class="blueprint-inspector" aria-live="polite">
+            <h3 id="bpTitle"></h3>
+            <p id="bpDesc"></p>
+            <ul class="blueprint-specs">
+              <li><strong>Reference synthesis:</strong> <span id="bpPattern"></span></li>
+              <li><strong>Core UI elements:</strong> <span id="bpElements"></span></li>
+              <li><strong>Conversion goal:</strong> <span id="bpGoal"></span></li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="pages-directory">
+          <div class="page-route">
+            <strong>Services &amp; Specialties</strong>
+            <span>/services</span>
+            <p>Filterable catalog of consultations, lab panels, imaging, and transparent CAD pricing.</p>
+          </div>
+          <div class="page-route">
+            <strong>Doctors Directory</strong>
+            <span>/doctors</span>
+            <p>Searchable physicians by city, specialty, and language (EN/FR) with direct booking.</p>
+          </div>
+          <div class="page-route">
+            <strong>Memberships &amp; Corporate</strong>
+            <span>/memberships</span>
+            <p>Individual, Family, Executive, and Employer B2B health plans with comparison table.</p>
+          </div>
+          <div class="page-route">
+            <strong>Clinics &amp; Locations</strong>
+            <span>/locations</span>
+            <p>Interactive Canadian clinic finder with hours, parking, transit, and available imaging.</p>
+          </div>
+          <div class="page-route">
+            <strong>MyAvelia Patient Portal</strong>
+            <span>/myavelia</span>
+            <p>Secure login for appointments, 24h lab results, prescription refills, and doctor chat.</p>
+          </div>
+          <div class="page-route">
+            <strong>Health Journal</strong>
+            <span>/journal</span>
+            <p>Preventive care articles and seasonal health guides authored by Avelia specialists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Component Specimen -->
+    <section class="ds-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ accordion specimen</h2>
+          <p>Clean hairline accordion for insurance, membership, and privacy questions.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq1">
+              <span>Can I use Avelia Health alongside provincial health coverage (OHIP, RAMQ, MSP)?</span>
+              <span class="faq-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="faq-answer" id="faq1">
+              Yes. Avelia memberships complement provincial coverage by giving you rapid preventive care, extended appointments, 24/7 virtual doctors, and coordinated diagnostics without long waitlists.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq2">
+              <span>Are receipts eligible for private Canadian employer insurance or Health Spending Accounts?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq2" hidden>
+              Many specialist consultations, lab tests, and paramedical services qualify for reimbursement through private extended health benefits and employer HSAs. Official itemized receipts are generated automatically in MyAvelia.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3">
+              <span>Are services available in both English and French?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq3" hidden>
+              Yes. All Montreal and Ottawa clinics, our national call center, and the MyAvelia portal operate fully in both English and French.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+      <p>Avelia Health Design System v1.0 · Toronto, Montreal, Ottawa, Vancouver, Calgary</p>
+    </div>
+  </footer>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+  <script src="design-system.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

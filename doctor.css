@@ -1,0 +1,536 @@
+/* Creative Doctor Profile Page (builds on styles.css tokens) */
+
+/* Layered Depth Foreground Portrait Hero */
+.doc-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 72% 48%, rgba(42, 140, 130, 0.34), transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(217, 107, 67, 0.16), transparent 36%),
+    var(--color-primary);
+  color: #FFFFFF;
+  padding: 8.5rem 0 0;
+  overflow: visible;
+}
+
+.doc-hero-watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 15vw, 13.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.055);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.doc-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: end;
+}
+
+.doc-hero-copy {
+  padding-bottom: 4.5rem;
+}
+
+.doc-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-sm);
+  color: var(--color-secondary-light);
+}
+
+.doc-breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.doc-breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.doc-hero-copy h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+}
+
+.doc-hero-role {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-secondary-light);
+}
+
+.doc-hero-quote {
+  margin: 0 0 2rem;
+  max-width: 46ch;
+  font-size: var(--text-body);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Foreground Elevated Portrait Stage (overlaps hero horizon for editorial depth) */
+.doc-portrait-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -4.25rem;
+}
+
+.doc-portrait-frame {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 3 / 3.85;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 232, 223, 0.32);
+  background-color: var(--color-surface-alt);
+  box-shadow: 0 28px 64px -20px rgba(8, 30, 31, 0.55);
+}
+
+.doc-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Main Editorial Body */
+.doc-main-section {
+  padding: 7.25rem 0 5.5rem;
+}
+
+.doc-content-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.doc-story h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.doc-story-paragraphs {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 62ch;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.doc-story-paragraphs p {
+  margin: 0;
+}
+
+.doc-subblock {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.doc-subblock h3 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.expertise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.75rem;
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+}
+
+.expertise-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.expertise-list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+.credentials-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.credential-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.credential-year {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.credential-detail strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.credential-detail span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Sticky Direct Booking Card */
+.doc-booking-card {
+  position: sticky;
+  top: 102px;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.doc-booking-card h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.doc-booking-clinic {
+  margin: 0 0 1.35rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Interactive Avelia Calendar & Time-Slot Picker */
+.doc-calendar-wrap {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cal-header strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.cal-nav {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.cal-nav-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--text-body);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  border-color: var(--color-secondary);
+  background-color: var(--color-accent-soft);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-weekdays {
+  margin-bottom: 0.35rem;
+}
+
+.cal-weekdays span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  padding: 0.15rem 0;
+}
+
+.cal-day {
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.cal-day:hover:not(:disabled) {
+  background-color: var(--color-accent-soft);
+  color: var(--color-primary);
+}
+
+.cal-day.is-today {
+  border-color: var(--color-secondary);
+}
+
+.cal-day[aria-selected="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.cal-day:disabled {
+  color: rgba(77, 94, 98, 0.36);
+  cursor: not-allowed;
+}
+
+.cal-pad {
+  height: 34px;
+}
+
+.doc-slots-group {
+  margin: 1.25rem 0 1.35rem;
+}
+
+.doc-slots-label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.slot-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.slot-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.slot-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-option:hover {
+  border-color: var(--color-secondary);
+  background-color: var(--color-accent-soft);
+}
+
+.slot-option:has(input:checked) {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.doc-booking-meta {
+  margin: 1.25rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.doc-booking-meta strong {
+  color: var(--color-primary);
+}
+
+/* Other Specialists Strip */
+.peers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+}
+
+.peer-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.peer-card:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.peer-photo {
+  aspect-ratio: 4 / 4.3;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+}
+
+.peer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.peer-info {
+  padding: 1rem;
+}
+
+.peer-info strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.15rem;
+}
+
+.peer-info span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .doc-hero-grid,
+  .doc-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .doc-hero-copy {
+    padding-bottom: 0;
+  }
+
+  .doc-portrait-stage {
+    margin-bottom: -3rem;
+  }
+
+  .doc-booking-card {
+    position: static;
+  }
+
+  .peers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-hero {
+    padding: 6.5rem 0 0;
+  }
+
+  .doc-main-section {
+    padding: 5.5rem 0 4rem;
+  }
+
+  .expertise-list,
+  .peers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .credential-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

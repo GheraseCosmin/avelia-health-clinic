@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avelia Health | Private Medical Clinics &amp; Preventive Care in Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Borderless Header over Hero, transitions to crisp surface on scroll -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#departments" data-i18n="navDepartments">Departments</a>
+        <a href="#specialists" data-i18n="navSpecialists">Specialists</a>
+        <a href="#services" data-i18n="navDiagnostics">Services</a>
+        <a href="#locations" data-i18n="navLocations">Locations</a>
+        <a href="corporate.html">For Employers</a>
+        <a href="#journal" data-i18n="navJournal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="EN" aria-pressed="true">EN</button>
+          <button type="button" data-lang="FR" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="btn-primary header-cta" data-open-booking data-i18n="headerCta">Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Photographic Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/images/hero-consultation.jpg" alt="">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 data-i18n="heroTitle">Private care built around your life</h1>
+          <p data-i18n="heroDesc">Same-week family medicine, specialist clinics, and 24-hour digital lab results across Toronto, Montreal, Ottawa, Vancouver, and Calgary.</p>
+          <button type="button" class="btn-primary" data-open-booking data-i18n="heroCta">Book an appointment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utility Strip & Smart Appointment Finder -->
+    <section class="finder-band" aria-label="Clinic hours and appointment finder">
+      <div class="utility-strip">
+        <div class="utility-item">
+          <strong>Clinic hours</strong>
+          <span class="tabular">Mon to Sat, 07:30 to 20:00</span>
+        </div>
+        <div class="utility-item">
+          <strong>Patient care line</strong>
+          <span class="tabular">1-800-555-2835 (EN / FR)</span>
+        </div>
+        <div class="utility-item">
+          <strong>8 Canadian clinics</strong>
+          <span>Toronto, Montreal, Ottawa, Vancouver, Calgary</span>
+        </div>
+        <div class="utility-item">
+          <strong>MyAvelia portal</strong>
+          <span>24-hour lab results and online prescriptions</span>
+        </div>
+      </div>
+
+      <div class="container finder-wrap">
+        <form class="finder-form" id="finderForm">
+          <div class="field-group">
+            <label for="finderCity">City</label>
+            <select id="finderCity" class="field-control">
+              <option>Toronto</option>
+              <option>Montreal</option>
+              <option>Ottawa</option>
+              <option>Vancouver</option>
+              <option>Calgary</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="finderSpecialty">Specialty or service</label>
+            <select id="finderSpecialty" class="field-control">
+              <option>Family Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Orthopedics &amp; Sports</option>
+              <option>Mental Health</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="finderMode">Visit type</label>
+            <select id="finderMode" class="field-control">
+              <option>In-clinic</option>
+              <option>Virtual video</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-secondary">Check availability</button>
+        </form>
+
+        <div class="finder-results" id="finderResults" hidden>
+          <p id="finderSummary"></p>
+          <button type="button" class="btn-primary" id="finderBookBtn" data-open-booking>Reserve slot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Medical Departments (2-Column Photo-Reveal Cards) -->
+    <section class="section departments-section" id="departments">
+      <div class="departments-bg" aria-hidden="true">
+        <img src="assets/images/consultation-clinic.jpg" alt="" loading="lazy">
+        <div class="departments-bg-fade"></div>
+      </div>
+
+      <div class="container departments-inner">
+        <div class="section-head section-head-center">
+          <h2>Multidisciplinary care under one roof</h2>
+          <p>Hover any department to preview our clinical spaces, or click to reserve a consultation directly.</p>
+        </div>
+
+        <div class="departments-grid" id="deptGrid"></div>
+
+        <div class="departments-cta">
+          <button type="button" class="btn-primary" data-open-booking>Book a specialist consultation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Our Specialists (Sticky Scroll-Linked Horizontal Carousel) -->
+    <section class="section-surface specialists-section" id="specialists">
+      <div class="specialists-runway" id="specialistsRunway">
+        <div class="specialists-sticky" id="specialistsSticky">
+          <div class="container">
+            <div class="section-head specialists-head">
+              <h2>Meet our board-certified specialists</h2>
+              <div class="field-group" style="min-width: 220px;">
+                <label for="doctorCityFilter">Filter by clinic city</label>
+                <select id="doctorCityFilter" class="field-control">
+                  <option value="All">All Canadian clinics</option>
+                  <option value="Toronto">Toronto</option>
+                  <option value="Montreal">Montreal</option>
+                  <option value="Ottawa">Ottawa</option>
+                  <option value="Vancouver">Vancouver</option>
+                  <option value="Calgary">Calgary</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="doctors-viewport" id="doctorsViewport">
+              <div class="doctors-track" id="doctorsGrid"></div>
+            </div>
+
+            <div class="carousel-progress-track" aria-hidden="true">
+              <div class="carousel-progress-fill" id="specialistsProgress"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Medical Services & Lab Testing (Asymmetric 2x3 Grid) -->
+    <section class="section services-section" id="services">
+      <div class="services-bg" aria-hidden="true">
+        <img src="assets/images/bg-lab-services.jpg" alt="" loading="lazy">
+        <div class="services-bg-fade"></div>
+      </div>
+
+      <div class="container services-inner">
+        <div class="services-layout">
+          <div class="services-intro">
+            <h2>Comprehensive <span class="text-accent">medical services</span> designed to support your health at every stage</h2>
+            <button type="button" class="btn-primary" data-open-booking>Book a test or consult</button>
+          </div>
+
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preventive Diagnostics & 3D Anatomy Showcase -->
+    <section class="section section-surface" id="diagnostics">
+      <div class="container">
+        <div class="section-head">
+          <h2>Precision diagnostics connected to MyAvelia</h2>
+        </div>
+
+        <div class="diagnostics-stage">
+          <div class="organ-frame">
+            <img id="organImg" src="assets/images/organ-heart-3d.jpg" alt="3D anatomical human heart render">
+          </div>
+
+          <div class="diagnostics-panel">
+            <div class="segmented" role="tablist" aria-label="Diagnostic focus">
+              <button type="button" role="tab" aria-selected="true" data-organ="heart">Cardiology &amp; Vascular</button>
+              <button type="button" role="tab" aria-selected="false" data-organ="brain">Neurology &amp; Sleep</button>
+            </div>
+
+            <h3 id="organTitle"></h3>
+            <p id="organDesc"></p>
+
+            <div class="biomarker-grid" id="organMetrics"></div>
+
+            <button type="button" class="btn-primary" id="organCta" data-open-booking>Schedule preventive screening</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Your Care Journey & Canadian Locations -->
+    <section class="section section-dark" id="locations">
+      <div class="container">
+        <div class="section-head">
+          <h2>How care works at Avelia Health</h2>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-step">
+            <span class="journey-num tabular" aria-hidden="true">1</span>
+            <h3>Book online in 60 seconds</h3>
+            <p>Choose your city, preferred specialist, and in-clinic or virtual video slot with transparent availability.</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-num tabular" aria-hidden="true">2</span>
+            <h3>Unhurried clinical consultation</h3>
+            <p>Meet your physician on time in a calm, sunlit clinic with on-site blood collection and diagnostic testing.</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-num tabular" aria-hidden="true">3</span>
+            <h3>Track results in MyAvelia</h3>
+            <p>Review annotated lab panels within 24 hours, renew prescriptions, and message your care team directly.</p>
+          </article>
+        </div>
+
+        <div class="locations-block">
+          <div class="section-head">
+            <h2>Clinics across five Canadian cities</h2>
+          </div>
+
+          <div class="locations-grid">
+            <article class="location-card">
+              <a href="location.html?city=toronto" class="location-photo" aria-label="Explore Avelia Toronto clinic">
+                <img src="assets/images/city-toronto.jpg" alt="Toronto skyline representing Avelia Toronto clinics" loading="lazy">
+              </a>
+              <div class="location-body">
+                <div>
+                  <h3><a href="location.html?city=toronto">Avelia Toronto</a></h3>
+                  <p class="location-address">120 Bloor St W, Yorkville &amp; Financial District, ON</p>
+                  <p class="location-meta tabular">3 clinics · Mon to Sat</p>
+                </div>
+                <a href="location.html?city=toronto" class="location-link">
+                  <span>Explore Toronto</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="location-card">
+              <a href="location.html?city=montreal" class="location-photo" aria-label="Explore Avelia Montreal clinic">
+                <img src="assets/images/city-montreal.jpg" alt="Montreal skyline representing Avelia Montreal clinics" loading="lazy">
+              </a>
+              <div class="location-body">
+                <div>
+                  <h3><a href="location.html?city=montreal">Avelia Montreal</a></h3>
+                  <p class="location-address">1155 Rue Peel, Downtown &amp; Westmount, QC</p>
+                  <p class="location-meta tabular">2 clinics · EN / FR</p>
+                </div>
+                <a href="location.html?city=montreal" class="location-link">
+                  <span>Explore Montreal</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="location-card">
+              <a href="location.html?city=ottawa" class="location-photo" aria-label="Explore Avelia Ottawa clinic">
+                <img src="assets/images/city-ottawa.jpg" alt="Ottawa Parliament Hill representing Avelia Ottawa clinic" loading="lazy">
+              </a>
+              <div class="location-body">
+                <div>
+                  <h3><a href="location.html?city=ottawa">Avelia Ottawa</a></h3>
+                  <p class="location-address">240 Sparks St, Central Hub, Ottawa, ON</p>
+                  <p class="location-meta tabular">1 clinic · EN / FR</p>
+                </div>
+                <a href="location.html?city=ottawa" class="location-link">
+                  <span>Explore Ottawa</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="location-card">
+              <a href="location.html?city=vancouver" class="location-photo" aria-label="Explore Avelia Vancouver clinic">
+                <img src="assets/images/city-vancouver.jpg" alt="Vancouver waterfront skyline representing Avelia Vancouver clinic" loading="lazy">
+              </a>
+              <div class="location-body">
+                <div>
+                  <h3><a href="location.html?city=vancouver">Avelia Vancouver</a></h3>
+                  <p class="location-address">1055 W Georgia St, Coal Harbour, BC</p>
+                  <p class="location-meta tabular">1 clinic · Mon to Sat</p>
+                </div>
+                <a href="location.html?city=vancouver" class="location-link">
+                  <span>Explore Vancouver</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="location-card">
+              <a href="location.html?city=calgary" class="location-photo" aria-label="Explore Avelia Calgary clinic">
+                <img src="assets/images/city-calgary.jpg" alt="Calgary skyline representing Avelia Calgary clinic" loading="lazy">
+              </a>
+              <div class="location-body">
+                <div>
+                  <h3><a href="location.html?city=calgary">Avelia Calgary</a></h3>
+                  <p class="location-address">525 8 Ave SW, Beltline &amp; Downtown, AB</p>
+                  <p class="location-meta tabular">1 clinic · Mon to Sat</p>
+                </div>
+                <a href="location.html?city=calgary" class="location-link">
+                  <span>Explore Calgary</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Stories & FAQ -->
+    <section class="section section-surface" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trusted by families and employers nationwide</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial">
+            <blockquote>"I booked a cardiology consult in Montreal for the very next morning, completed my ECG on-site, and read Dr. Tremblay's notes in MyAvelia that evening."</blockquote>
+            <cite>Sophie L., Montreal · Family Plus Member</cite>
+          </article>
+          <article class="testimonial">
+            <blockquote>"Having a dedicated family doctor in Toronto who actually takes 30 minutes to listen changed how proactive we are about our children's health."</blockquote>
+            <cite>Daniel &amp; Maya R., Toronto · Family Plus Members</cite>
+          </article>
+          <article class="testimonial">
+            <blockquote>"Rolling out Corporate Care Plus for our 140 employees in Ontario and Quebec cut absenteeism and became our highest-rated workplace benefit."</blockquote>
+            <cite>Claire H., VP People · Toronto</cite>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="homeFaq1">
+              <span>How does Avelia Health work alongside provincial coverage (OHIP, RAMQ, MSP)?</span>
+              <span class="faq-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="faq-answer" id="homeFaq1">
+              Avelia Health complements public provincial healthcare with rapid preventive assessments, extended appointments, 24/7 virtual care, and coordinated diagnostics without multi-month waitlists.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="homeFaq2">
+              <span>Can I submit receipts to my private Canadian extended health insurance or HSA?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="homeFaq2" hidden>
+              Yes. Eligible specialist consultations, lab panels, and psychological services include official itemized receipts generated automatically inside MyAvelia for fast insurer or Health Spending Account reimbursement.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="homeFaq3">
+              <span>How is my medical data protected?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="homeFaq3" hidden>
+              All patient records are encrypted and hosted exclusively on Canadian servers in full compliance with PHIPA, PIPEDA, and Quebec Law 25.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avelia Memberships (Individuals & Corporate) -->
+    <section class="section memberships-section" id="memberships">
+      <div class="memberships-bg" aria-hidden="true">
+        <img src="assets/images/city-vancouver.jpg" alt="" loading="lazy">
+        <div class="memberships-bg-fade"></div>
+      </div>
+
+      <div class="container memberships-inner">
+        <div class="section-head">
+          <h2>Transparent memberships designed for Canada</h2>
+          <div class="segmented" role="tablist" aria-label="Membership audience">
+            <button type="button" role="tab" aria-selected="true" data-plan-audience="individual">Individuals &amp; families</button>
+            <button type="button" role="tab" aria-selected="false" data-plan-audience="business">For employers</button>
+          </div>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- Health Journal (Doctor-Authored Articles) -->
+    <section class="section section-surface" id="journal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Health Journal</h2>
+        </div>
+
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <section class="closing-band">
+      <div class="container closing-inner">
+        <div>
+          <h2>Start your preventive care plan today</h2>
+          <p>Book a single consultation or activate an Avelia membership for your family or team in under two minutes.</p>
+        </div>
+        <button type="button" class="btn-primary" data-open-booking>Book your first visit</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Patients</h3>
+          <ul>
+            <li><a href="#departments">Medical departments</a></li>
+            <li><a href="#diagnostics">Diagnostics &amp; imaging</a></li>
+            <li><a href="#specialists">Our specialists</a></li>
+            <li><a href="#faq">Insurance &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Memberships</h3>
+          <ul>
+            <li><a href="#memberships">Essential Care</a></li>
+            <li><a href="#memberships">Family Plus</a></li>
+            <li><a href="#memberships">Executive Preventive</a></li>
+            <li><a href="corporate.html">Avelia for Business</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Brand &amp; Documentation</h3>
+          <ul>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li><a href="#locations">Canadian Clinic Hubs</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle" hidden>
+    <div class="modal-dialog article-modal-dialog">
+      <div class="modal-head">
+        <h2 id="articleModalTitle">Health Journal</h2>
+        <button type="button" class="modal-close" id="articleModalClose">Close</button>
+      </div>
+      <div class="article-modal-body">
+        <div class="article-modal-hero">
+          <img id="articleModalImg" src="" alt="">
+        </div>
+        <p class="article-modal-meta" id="articleModalMeta"></p>
+        <h3 class="article-modal-heading" id="articleModalHeading"></h3>
+        <div class="article-modal-content" id="articleModalContent"></div>
+        <div class="article-modal-foot">
+          <button type="button" class="btn-primary" id="articleModalBook" data-open-booking>Book a consultation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Specialty or membership</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Family Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Orthopedics &amp; Sports</option>
+              <option>Mental Health</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:30</option>
+                <option>11:00</option>
+                <option>14:15</option>
+                <option>16:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm appointment</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Appointment reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

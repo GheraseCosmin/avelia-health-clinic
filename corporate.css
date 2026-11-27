@@ -1,0 +1,384 @@
+/* For Employers / Corporate B2B Page (builds on styles.css tokens) */
+
+.corp-hero {
+  position: relative;
+  min-height: 66dvh;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-primary);
+  overflow: hidden;
+  padding: 8.5rem 0 4.5rem;
+}
+
+.corp-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.corp-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.corp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 61, 62, 0.92) 0%,
+    rgba(15, 61, 62, 0.72) 50%,
+    rgba(15, 61, 62, 0.34) 100%
+  );
+}
+
+.corp-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  color: #FFFFFF;
+}
+
+.corp-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-secondary-light);
+}
+
+.corp-breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.corp-breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.corp-hero-content h1 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.corp-hero-content p {
+  margin: 0 0 1.9rem;
+  max-width: 48ch;
+  font-size: var(--text-body);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Interactive Corporate Calculator */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.calc-controls {
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.calc-block-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.calc-block-label strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.calc-count-readout {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.calc-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.calc-slider-scale {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.addon-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.addon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.addon-row:hover {
+  border-color: var(--color-secondary);
+}
+
+.addon-row:has(input:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-accent-soft);
+}
+
+.addon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.addon-left input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.addon-left strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.addon-left span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.addon-price {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* Live Estimate Summary Card */
+.calc-summary {
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.calc-summary-tier {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary-light);
+}
+
+.calc-total-monthly {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.calc-total-monthly span {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.calc-effective {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-secondary-light);
+}
+
+.calc-breakdown {
+  margin: 0;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+}
+
+.calc-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.calc-breakdown strong {
+  color: #FFFFFF;
+}
+
+/* Plan Comparison Table */
+.corp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.corp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  text-align: left;
+}
+
+.corp-table th {
+  padding: 1.1rem 1.25rem;
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.corp-table td {
+  padding: 1.05rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.corp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.corp-table td:first-child {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.corp-table .is-col-featured {
+  background-color: rgba(230, 243, 241, 0.55);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Benefits Pillars */
+.corp-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.corp-benefit {
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.corp-benefit h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.corp-benefit p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+/* Proposal Form */
+.proposal-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.proposal-copy h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.proposal-copy p {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.proposal-card {
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 980px) {
+  .calc-layout,
+  .corp-benefits-grid,
+  .proposal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .corp-hero {
+    min-height: 58dvh;
+    padding: 6.5rem 0 3.25rem;
+  }
+
+  .calc-controls,
+  .calc-summary,
+  .proposal-card {
+    padding: 1.5rem;
+  }
+}

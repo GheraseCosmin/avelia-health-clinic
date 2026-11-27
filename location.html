@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Location | Avelia Health Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="location.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#memberships">Memberships</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary header-cta" data-open-booking>Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Panoramic Canadian City Clinic Hero -->
+    <section class="loc-hero">
+      <div class="loc-hero-bg" aria-hidden="true">
+        <img id="locHeroImg" src="assets/images/city-toronto.jpg" alt="">
+        <div class="loc-hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="loc-hero-content">
+          <div class="loc-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#locations">Locations</a>
+            <span aria-hidden="true">/</span>
+            <span id="locBreadcrumbCurrent">Avelia Toronto</span>
+          </div>
+          <h1 id="locHeroTitle">Avelia Toronto</h1>
+          <p class="loc-hero-address" id="locHeroAddress"></p>
+          <p class="loc-hero-desc" id="locHeroDesc"></p>
+          <button type="button" class="btn-primary" id="locHeroCta" data-open-booking>Book at this clinic</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 5 Canadian Cities Quick Switcher -->
+    <div class="loc-switcher-band">
+      <div class="container">
+        <nav class="loc-switcher-nav" id="locSwitcherNav" aria-label="All Canadian clinic hubs"></nav>
+      </div>
+    </div>
+
+    <!-- Clinic Overview, Facilities & Hours -->
+    <section class="section">
+      <div class="container loc-overview-grid">
+        <div class="loc-overview-copy">
+          <h2 id="locOverviewTitle"></h2>
+          <div id="locOverviewCopy"></div>
+          <ul class="loc-facilities-list" id="locFacilities"></ul>
+          <div class="loc-branches" id="locBranches"></div>
+        </div>
+
+        <aside class="loc-hours-card">
+          <h3>Clinic hours &amp; direct access</h3>
+          <table class="hours-table tabular">
+            <tbody>
+              <tr><td>Monday to Friday</td><td>07:30 to 20:00</td></tr>
+              <tr><td>Saturday</td><td>08:30 to 16:00</td></tr>
+              <tr><td>Sunday</td><td>Virtual care 24/7</td></tr>
+            </tbody>
+          </table>
+
+          <ul class="loc-contact-meta">
+            <li><strong>Direct clinic line:</strong> <span class="tabular" id="locPhone"></span></li>
+            <li><strong>Languages:</strong> <span id="locLang"></span></li>
+            <li><strong>Transit access:</strong> <span id="locTransitShort"></span></li>
+          </ul>
+
+          <button type="button" class="btn-primary" id="locCardBook" data-open-booking style="width: 100%;">Book an appointment</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Physicians Serving This City -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="locDoctorsHeading">Physicians at this clinic</h2>
+        </div>
+
+        <div class="loc-doctors-grid" id="locDoctorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Map & Directions Finale -->
+    <section class="section map-section" id="map">
+      <div class="container">
+        <div class="section-head">
+          <h2>Location map &amp; directions</h2>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame-wrap">
+            <iframe
+              id="locMapIframe"
+              src=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Clinic Location Map"
+            ></iframe>
+          </div>
+
+          <aside class="directions-card">
+            <div>
+              <h3 id="locMapTitle">Find Avelia Toronto</h3>
+              <p class="directions-address" id="locMapAddress"></p>
+
+              <ul class="directions-list">
+                <li>
+                  <strong>Public transit</strong>
+                  <span id="locMapTransit"></span>
+                </li>
+                <li>
+                  <strong>Parking &amp; arrival</strong>
+                  <span id="locMapParking"></span>
+                </li>
+                <li>
+                  <strong>Coordinates</strong>
+                  <span class="tabular" id="locMapCoords"></span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn-primary" id="locMapBook" data-open-booking style="width: 100%;">Book a visit here</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Eastern Canada</h3>
+          <ul>
+            <li><a href="location.html?city=toronto">Avelia Toronto</a></li>
+            <li><a href="location.html?city=montreal">Avelia Montreal</a></li>
+            <li><a href="location.html?city=ottawa">Avelia Ottawa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Western Canada</h3>
+          <ul>
+            <li><a href="location.html?city=vancouver">Avelia Vancouver</a></li>
+            <li><a href="location.html?city=calgary">Avelia Calgary</a></li>
+            <li><a href="service.html?type=telemedicine-visits">24/7 Virtual Care</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Specialty or service</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Family Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Orthopedics &amp; Sports</option>
+              <option>Mental Health</option>
+              <option>Laboratory Testing</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:00</option>
+                <option>10:30</option>
+                <option>14:00</option>
+                <option>16:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm appointment</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Appointment reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="location.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

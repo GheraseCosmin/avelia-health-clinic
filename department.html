@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Department | Avelia Health Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="department.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#diagnostics">Diagnostics</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#memberships">Memberships</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary header-cta" data-open-booking>Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Department Hero -->
+    <section class="dept-hero">
+      <div class="dept-hero-bg" aria-hidden="true">
+        <img id="deptHeroImg" src="assets/images/consultation-clinic.jpg" alt="">
+        <div class="dept-hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="dept-hero-content">
+          <div class="dept-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#departments">Departments</a>
+            <span aria-hidden="true">/</span>
+            <span id="deptBreadcrumbCurrent">Family Medicine</span>
+          </div>
+          <h1 id="deptHeroTitle">Family Medicine</h1>
+          <p id="deptHeroSubtitle"></p>
+          <button type="button" class="btn-primary" id="deptHeroCta" data-open-booking>Book consultation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 8 Departments Quick Switcher -->
+    <div class="dept-switcher-band">
+      <div class="container">
+        <nav class="dept-switcher-nav" id="deptSwitcherNav" aria-label="All clinical departments"></nav>
+      </div>
+    </div>
+
+    <!-- Clinical Overview & Lead Specialist -->
+    <section class="section">
+      <div class="container dept-overview-grid">
+        <div class="dept-overview-copy">
+          <h2 id="deptOverviewTitle"></h2>
+          <div id="deptOverviewCopy"></div>
+          <ul class="dept-highlights" id="deptHighlights"></ul>
+        </div>
+
+        <aside class="lead-specialist-card">
+          <div class="lead-specialist-photo">
+            <img id="leadImg" src="" alt="">
+          </div>
+          <div class="lead-specialist-body">
+            <div>
+              <h3 id="leadName"></h3>
+              <p class="lead-role" id="leadRole"></p>
+              <p class="lead-bio" id="leadBio"></p>
+            </div>
+            <button type="button" class="btn-primary" id="leadBookBtn" data-open-booking>Book consultation</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Transparent Services & CAD Pricing -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>Consultations, tests, and transparent pricing</h2>
+        </div>
+
+        <div class="pricing-table" id="deptPricingTable"></div>
+      </div>
+    </section>
+
+    <!-- What to Expect During Your Visit -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <h2>What to expect at your visit</h2>
+        </div>
+
+        <div class="prep-grid" id="deptPrepGrid"></div>
+      </div>
+    </section>
+
+    <!-- Department FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Department questions</h2>
+        </div>
+
+        <div class="faq-list" id="deptFaqList"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-band">
+      <div class="container closing-inner">
+        <div>
+          <h2>Ready to schedule your visit?</h2>
+          <p>Choose your Canadian clinic or book a virtual consultation in under 60 seconds.</p>
+        </div>
+        <button type="button" class="btn-primary" id="deptClosingCta" data-open-booking>Book an appointment</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Departments</h3>
+          <ul>
+            <li><a href="department.html?dept=family-medicine">Family Medicine</a></li>
+            <li><a href="department.html?dept=cardiology">Cardiology</a></li>
+            <li><a href="department.html?dept=pediatrics">Pediatrics</a></li>
+            <li><a href="department.html?dept=neurology-sleep">Neurology &amp; Sleep</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>More Specialties</h3>
+          <ul>
+            <li><a href="department.html?dept=orthopedics-sports">Orthopedics &amp; Sports</a></li>
+            <li><a href="department.html?dept=mental-health">Mental Health</a></li>
+            <li><a href="department.html?dept=internal-medicine">Internal Medicine</a></li>
+            <li><a href="department.html?dept=preventive-diagnostics">Preventive Diagnostics</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Specialty or service</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Family Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Orthopedics &amp; Sports</option>
+              <option>Mental Health</option>
+              <option>Internal Medicine</option>
+              <option>Preventive Diagnostics</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:30</option>
+                <option>11:00</option>
+                <option>14:15</option>
+                <option>16:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm appointment</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Appointment reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="department.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

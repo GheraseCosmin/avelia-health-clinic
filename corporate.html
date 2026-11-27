@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avelia for Business | Corporate Healthcare Plans in Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="corporate.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="corporate.html">For Employers</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#proposal" class="btn-primary header-cta">Request proposal</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Corporate Hero -->
+    <section class="corp-hero">
+      <div class="corp-hero-bg" aria-hidden="true">
+        <img src="assets/images/city-toronto.jpg" alt="">
+        <div class="corp-hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="corp-hero-content">
+          <div class="corp-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>For Employers</span>
+          </div>
+          <h1>Proactive healthcare built for Canadian teams</h1>
+          <p>Reduce absenteeism and elevate employee retention with bilingual 24/7 virtual care, in-clinic primary medicine, and executive preventive screenings across Canada.</p>
+          <a href="#calculator" class="btn-primary">Estimate your team plan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Corporate Subscription Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive corporate plan calculator</h2>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div>
+              <div class="calc-block-label">
+                <strong>1. Select corporate plan tier</strong>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Corporate plan tier" style="width: 100%;">
+                <button type="button" role="tab" aria-selected="false" data-corp-tier="core" style="flex: 1;">Team Core</button>
+                <button type="button" role="tab" aria-selected="true" data-corp-tier="plus" style="flex: 1;">Corporate Care Plus</button>
+                <button type="button" role="tab" aria-selected="false" data-corp-tier="leadership" style="flex: 1;">Leadership Health</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-block-label">
+                <label for="empSlider"><strong>2. Number of Canadian employees</strong></label>
+                <span class="calc-count-readout tabular" id="empReadout">120 employees</span>
+              </div>
+              <input id="empSlider" type="range" class="calc-slider" min="10" max="500" step="5" value="120">
+              <div class="calc-slider-scale tabular">
+                <span>10</span>
+                <span>50 (-8%)</span>
+                <span>150 (-15%)</span>
+                <span>300+ (-22%)</span>
+                <span>500</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-block-label">
+                <strong>3. Optional workplace add-ons</strong>
+              </div>
+              <div class="addon-list">
+                <label class="addon-row">
+                  <span class="addon-left">
+                    <input type="checkbox" id="addonMental">
+                    <span>
+                      <strong>Expanded mental health coverage</strong>
+                      <span>Up to 6 annual sessions with licensed EN/FR psychologists</span>
+                    </span>
+                  </span>
+                  <span class="addon-price tabular">+$14 / emp</span>
+                </label>
+
+                <label class="addon-row">
+                  <span class="addon-left">
+                    <input type="checkbox" id="addonOnsite">
+                    <span>
+                      <strong>On-site annual biometric &amp; flu clinic</strong>
+                      <span>Avelia nurses visit your Canadian office each autumn</span>
+                    </span>
+                  </span>
+                  <span class="addon-price tabular">+$9 / emp</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div>
+              <p class="calc-summary-tier tabular" id="sumTierName">Corporate Care Plus · 120 employees</p>
+              <p class="calc-total-monthly tabular" id="sumMonthly">$10,488 <span>/ month CAD</span></p>
+              <p class="calc-effective tabular" id="sumEffective">Effective rate: $87.40 / employee / month</p>
+            </div>
+
+            <ul class="calc-breakdown tabular">
+              <li><span>Base per-employee rate</span><strong id="sumBaseRate">$95 / emp</strong></li>
+              <li><span>Volume tier savings</span><strong id="sumDiscount">8% volume discount</strong></li>
+              <li><span>Estimated annual investment</span><strong id="sumAnnual">$125,856 / year CAD</strong></li>
+            </ul>
+
+            <a href="#proposal" class="btn-primary" style="width: 100%;">Request custom proposal</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate Plans Comparison Matrix -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>Compare employer health plans</h2>
+        </div>
+
+        <div class="corp-table-wrap">
+          <table class="corp-table">
+            <thead>
+              <tr>
+                <th>Included benefit</th>
+                <th>Team Core ($48)</th>
+                <th class="is-col-featured">Corporate Care Plus ($95)</th>
+                <th>Leadership Health ($260)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>24/7 bilingual virtual doctors (EN / FR)</td>
+                <td>Unlimited</td>
+                <td class="is-col-featured">Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td>In-clinic primary care across 8 Canadian hubs</td>
+                <td>Pay-per-visit (-15%)</td>
+                <td class="is-col-featured">Included</td>
+                <td>Priority same-day</td>
+              </tr>
+              <tr>
+                <td>Annual preventive blood panel &amp; review</td>
+                <td>Optional add-on</td>
+                <td class="is-col-featured">Included</td>
+                <td>Full 70+ biomarker 360</td>
+              </tr>
+              <tr>
+                <td>Mental health &amp; burnout sessions</td>
+                <td>2 sessions / year</td>
+                <td class="is-col-featured">4 sessions / year</td>
+                <td>8 sessions / year</td>
+              </tr>
+              <tr>
+                <td>Dedicated account manager &amp; anonymized HR reporting</td>
+                <td>Quarterly summary</td>
+                <td class="is-col-featured">Dedicated manager</td>
+                <td>Executive concierge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Canadian HR Teams Choose Avelia -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for Canadian group benefits and compliance</h2>
+        </div>
+
+        <div class="corp-benefits-grid">
+          <article class="corp-benefit">
+            <h3>Works alongside existing insurers</h3>
+            <p>Integrates smoothly with Sun Life, Manulife, Canada Life, Green Shield, and employer Health Spending Accounts without replacing your core group plan.</p>
+          </article>
+          <article class="corp-benefit">
+            <h3>100% bilingual across provinces</h3>
+            <p>Full English and French clinical care, onboarding kits, and MyAvelia portal support for distributed teams from Vancouver to Montreal.</p>
+          </article>
+          <article class="corp-benefit">
+            <h3>Strict Canadian data privacy</h3>
+            <p>Employers receive only anonymized aggregate utilization insights. Individual health records remain encrypted on Canadian servers under PHIPA and Law 25.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate Proposal Request Form -->
+    <section class="section section-surface" id="proposal">
+      <div class="container proposal-grid">
+        <div class="proposal-copy">
+          <h2>Request a tailored corporate proposal</h2>
+          <p>Share your team size and preferred plan. Our Canadian corporate benefits specialists will send a formal CAD quote and employee rollout timeline within one business day.</p>
+          <p class="tabular"><strong>Direct corporate desk:</strong> 1-800-555-2835 ext. 4</p>
+        </div>
+
+        <div class="proposal-card">
+          <form class="booking-form" id="proposalForm">
+            <div class="booking-row">
+              <div class="field-group">
+                <label for="propCompany">Company name</label>
+                <input id="propCompany" type="text" class="field-control" placeholder="Northstar Technologies Inc." required>
+              </div>
+              <div class="field-group">
+                <label for="propEmail">Work email</label>
+                <input id="propEmail" type="email" class="field-control" placeholder="people@company.ca" required>
+              </div>
+            </div>
+
+            <div class="booking-row">
+              <div class="field-group">
+                <label for="propTier">Selected plan tier</label>
+                <select id="propTier" class="field-control">
+                  <option>Team Core</option>
+                  <option selected>Corporate Care Plus</option>
+                  <option>Leadership Health</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="propCount">Employee headcount</label>
+                <input id="propCount" type="number" class="field-control tabular" min="5" max="10000" value="120" required>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="propProvince">Primary province</label>
+              <select id="propProvince" class="field-control">
+                <option>Multi-province Canada</option>
+                <option>Ontario</option>
+                <option>Quebec</option>
+                <option>British Columbia</option>
+                <option>Alberta</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Send corporate inquiry</button>
+          </form>
+
+          <div class="booking-confirm" id="proposalConfirm" hidden>
+            <h3>Proposal request received</h3>
+            <p id="proposalConfirmText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Corporate Plans</h3>
+          <ul>
+            <li><a href="#calculator">Team Core</a></li>
+            <li><a href="#calculator">Corporate Care Plus</a></li>
+            <li><a href="#calculator">Leadership Health</a></li>
+            <li><a href="#proposal">Request Proposal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Clinical Network</h3>
+          <ul>
+            <li><a href="location.html?city=toronto">Avelia Toronto</a></li>
+            <li><a href="location.html?city=montreal">Avelia Montreal</a></li>
+            <li><a href="location.html?city=vancouver">Avelia Vancouver</a></li>
+            <li><a href="location.html?city=calgary">Avelia Calgary</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="corporate.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

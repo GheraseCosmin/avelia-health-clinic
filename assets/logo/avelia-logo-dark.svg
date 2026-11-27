@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" width="320" height="76" fill="none" role="img" aria-label="Avelia Health Logo Dark Mode">
+  <defs>
+    <clipPath id="avelia-shield-clip-dark">
+      <path d="M8 15C18 10 30 8 38 8C45 8 51 11 55 15C51 20 51 27 56 31C58 33 60 33 62 33C62 44 62 54 62 57C52 62 42 64 34 64C18 64 8 51 8 34V15Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Logomark for dark backgrounds (#0F3D3E) -->
+  <g transform="translate(2, 2)">
+    <g clip-path="url(#avelia-shield-clip-dark)">
+      <path d="M0 0H36C41 12 41 24 36 36V70H0V0Z" fill="#FFFFFF"/>
+      <path d="M36 0H70V70H36V36C41 24 41 12 36 0Z" fill="#63C5BA"/>
+    </g>
+    <rect x="30" y="21" width="11" height="31" rx="2" fill="#0F3D3E"/>
+    <rect x="20" y="31" width="31" height="11" rx="2" fill="#0F3D3E"/>
+    <circle cx="58" cy="18" r="6.2" fill="#D96B43"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="84" y="44" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.03em" fill="#FFFFFF">avelia</text>
+  <text x="86" y="63" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" letter-spacing="0.26em" fill="#63C5BA">HEALTH</text>
+</svg>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specialist Profile | Avelia Health Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="doctor.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#diagnostics">Diagnostics</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#memberships">Memberships</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary header-cta" data-open-booking>Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Creative Layered-Depth Foreground Portrait Hero -->
+    <section class="doc-hero">
+      <div class="doc-hero-watermark" id="docWatermark" aria-hidden="true">TREMBLAY</div>
+
+      <div class="container doc-hero-grid">
+        <div class="doc-hero-copy">
+          <div class="doc-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#specialists">Specialists</a>
+            <span aria-hidden="true">/</span>
+            <span id="docBreadcrumbName">Specialist</span>
+          </div>
+
+          <h1 id="docName">Dr. Marc-Antoine Tremblay</h1>
+          <p class="doc-hero-role" id="docRoleLine"></p>
+          <p class="doc-hero-quote" id="docQuote"></p>
+          <button type="button" class="btn-primary" id="docHeroCta" data-open-booking>Book appointment</button>
+        </div>
+
+        <div class="doc-portrait-stage">
+          <div class="doc-portrait-frame">
+            <img id="docPortrait" src="assets/images/doctor-cardiologist.jpg" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Biography, Expertise, Credentials & Direct Booking Sidebar -->
+    <section class="doc-main-section">
+      <div class="container doc-content-grid">
+        <div class="doc-story">
+          <h2 id="docStoryTitle">About</h2>
+          <div class="doc-story-paragraphs" id="docBio"></div>
+
+          <div class="doc-subblock">
+            <h3>Areas of clinical focus</h3>
+            <ul class="expertise-list" id="docExpertise"></ul>
+          </div>
+
+          <div class="doc-subblock">
+            <h3>Education &amp; board credentials</h3>
+            <ul class="credentials-list" id="docCredentials"></ul>
+          </div>
+        </div>
+
+        <aside class="doc-booking-card">
+          <h2 id="docBookingHeading">Schedule consultation</h2>
+          <p class="doc-booking-clinic" id="docBookingClinic"></p>
+
+          <div class="segmented" role="tablist" aria-label="Visit mode" style="width: 100%;">
+            <button type="button" role="tab" aria-selected="true" data-doc-mode="In-clinic" style="flex: 1;">In-clinic</button>
+            <button type="button" role="tab" aria-selected="false" data-doc-mode="Virtual video" style="flex: 1;">Virtual video</button>
+          </div>
+
+          <div class="doc-calendar-wrap">
+            <div class="cal-header">
+              <strong id="calMonthLabel" class="tabular">November 2026</strong>
+              <div class="cal-nav">
+                <button type="button" class="cal-nav-btn" id="calPrev" aria-label="Previous month">‹</button>
+                <button type="button" class="cal-nav-btn" id="calNext" aria-label="Next month">›</button>
+              </div>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div class="cal-days" id="calDays" role="grid" aria-label="Select appointment date"></div>
+          </div>
+
+          <div class="doc-slots-group">
+            <span class="doc-slots-label tabular" id="docSlotsLabel">Available times</span>
+            <div class="slot-time-grid" id="docSlotGrid"></div>
+          </div>
+
+          <button type="button" class="btn-primary" id="docSidebarBook" data-open-booking style="width: 100%;">Reserve selected slot</button>
+
+          <ul class="doc-booking-meta">
+            <li><strong>Experience:</strong> <span id="docMetaExp"></span></li>
+            <li><strong>Languages:</strong> <span id="docMetaLang"></span></li>
+            <li><strong>Standard fee:</strong> <span class="tabular" id="docMetaFee"></span></li>
+            <li><a id="docDeptLink" href="department.html" style="color: var(--color-secondary); font-weight: 600;">Explore department →</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified Patient Testimonials -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="docTestimonialsTitle">Patient reviews</h2>
+        </div>
+
+        <div class="testimonials-grid" id="docTestimonials" style="margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+    <!-- Other Avelia Specialists -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Other board-certified specialists</h2>
+        </div>
+
+        <div class="peers-grid" id="docPeersGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Specialists</h3>
+          <ul>
+            <li><a href="doctor.html?id=marc-antoine-tremblay">Dr. Marc-Antoine Tremblay</a></li>
+            <li><a href="doctor.html?id=amara-osei">Dr. Amara Osei</a></li>
+            <li><a href="doctor.html?id=liam-chen">Dr. Liam Chen</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>More Physicians</h3>
+          <ul>
+            <li><a href="doctor.html?id=claire-beaumont">Dr. Claire Beaumont</a></li>
+            <li><a href="doctor.html?id=david-kowalski">Dr. David Kowalski</a></li>
+            <li><a href="doctor.html?id=hannah-lindqvist">Dr. Hannah Lindqvist</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Specialist &amp; department</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Cardiology</option>
+              <option>Family Medicine</option>
+              <option>Pediatrics</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Orthopedics &amp; Sports</option>
+              <option>Mental Health</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:30</option>
+                <option>11:00</option>
+                <option>14:15</option>
+                <option>16:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm appointment</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Appointment reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="doctor.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

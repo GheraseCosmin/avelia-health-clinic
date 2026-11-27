@@ -1,0 +1,313 @@
+/* Assets Library Extensions (builds on design-system.css tokens) */
+
+.assets-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.assets-count {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.assets-section {
+  padding: 3.5rem 0 5rem;
+}
+
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.asset-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.asset-card:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.asset-card.is-wide {
+  grid-column: span 6;
+}
+
+.asset-card.is-portrait {
+  grid-column: span 3;
+}
+
+.asset-card[hidden] {
+  display: none;
+}
+
+.asset-media-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-surface-alt);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.asset-media-btn.ratio-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.asset-media-btn.ratio-4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.asset-media-btn.ratio-3x4 {
+  aspect-ratio: 3 / 4;
+}
+
+.asset-media-btn.ratio-1x1 {
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-bg);
+}
+
+.asset-media-btn.ratio-logo {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--color-bg);
+}
+
+.asset-media-btn.ratio-logo.is-dark {
+  background-color: var(--color-primary);
+}
+
+.asset-media-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.asset-media-btn.ratio-1x1 img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.asset-media-btn.ratio-logo img {
+  width: auto;
+  height: auto;
+  max-height: 72px;
+  max-width: 82%;
+  object-fit: contain;
+}
+
+.asset-card:hover .asset-media-btn img {
+  transform: scale(1.02);
+}
+
+.asset-body {
+  padding: 1.25rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.asset-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.asset-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.asset-meta {
+  margin: 0.65rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.asset-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.asset-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.asset-link:hover {
+  color: var(--color-primary);
+}
+
+.asset-download {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.asset-download:hover {
+  color: var(--color-accent);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: rgba(15, 61, 62, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-dialog {
+  width: min(960px, 100%);
+  max-height: 90vh;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lightbox-bar strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  color: var(--color-primary);
+}
+
+.lightbox-close {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--color-bg);
+  overflow: auto;
+}
+
+.lightbox-stage.is-dark {
+  background-color: var(--color-primary);
+}
+
+.lightbox-stage img {
+  max-height: 68vh;
+  width: auto;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.nav-active {
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 1024px) {
+  .asset-card,
+  .asset-card.is-wide {
+    grid-column: span 6;
+  }
+
+  .asset-card.is-portrait {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .assets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-card,
+  .asset-card.is-wide,
+  .asset-card.is-portrait {
+    grid-column: span 1;
+  }
+
+  .segmented {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1 1 auto;
+  }
+
+  .lightbox {
+    padding: 1rem;
+  }
+}

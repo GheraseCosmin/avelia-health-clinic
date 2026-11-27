@@ -1,0 +1,432 @@
+/* Individual Clinic Location Page (builds on styles.css tokens) */
+
+.loc-hero {
+  position: relative;
+  min-height: 66dvh;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-primary);
+  overflow: hidden;
+  padding: 8.5rem 0 4.25rem;
+}
+
+.loc-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.loc-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.loc-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 61, 62, 0.9) 0%,
+    rgba(15, 61, 62, 0.68) 46%,
+    rgba(15, 61, 62, 0.28) 100%
+  );
+}
+
+.loc-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  color: #FFFFFF;
+}
+
+.loc-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-secondary-light);
+}
+
+.loc-breadcrumb a {
+  color: rgba(255, 255, 255, 0.82);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.loc-breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.loc-hero-content h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.loc-hero-address {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-secondary-light);
+}
+
+.loc-hero-desc {
+  margin: 0 0 1.85rem;
+  max-width: 50ch;
+  font-size: var(--text-body);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* City Switcher Strip */
+.loc-switcher-band {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.loc-switcher-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0;
+  min-width: max-content;
+}
+
+.loc-switch-link {
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.loc-switch-link:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-primary);
+}
+
+.loc-switch-link[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Clinic Overview & Hours Grid */
+.loc-overview-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 3.25rem;
+  align-items: start;
+}
+
+.loc-overview-copy h2 {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.loc-overview-copy p {
+  margin: 0 0 1.15rem;
+  max-width: 60ch;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.loc-facilities-list {
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem 1.5rem;
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+}
+
+.loc-facilities-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.loc-facilities-list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+.loc-branches {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.branch-row {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.branch-row strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.branch-row span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Clinic Hours & Quick Access Card */
+.loc-hours-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.loc-hours-card h3 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.hours-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hours-table tr:last-child {
+  border-bottom: 0;
+}
+
+.hours-table td {
+  padding: 0.75rem 0;
+  font-size: var(--text-sm);
+}
+
+.hours-table td:first-child {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.hours-table td:last-child {
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+
+.loc-contact-meta {
+  margin: 0 0 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.loc-contact-meta strong {
+  color: var(--color-primary);
+}
+
+/* Physicians at This Location */
+.loc-doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.loc-doc-card {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 1.15rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.loc-doc-card:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.loc-doc-photo {
+  aspect-ratio: 3 / 3.6;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+}
+
+.loc-doc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.loc-doc-info strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.15rem;
+}
+
+.loc-doc-spec {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.loc-doc-lang {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Interactive Map & Directions Finale Section */
+.map-section {
+  background-color: var(--color-bg);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.map-frame-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  min-height: 440px;
+  box-shadow: var(--shadow-md);
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  border: 0;
+  display: block;
+}
+
+.directions-card {
+  padding: 2.25rem;
+  border-radius: 20px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.directions-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.directions-address {
+  margin: 0 0 1.5rem;
+  font-size: var(--text-body);
+  color: var(--color-secondary-light);
+}
+
+.directions-list {
+  margin: 0;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.directions-list strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 1024px) {
+  .loc-overview-grid,
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .loc-doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .loc-hero {
+    min-height: 58dvh;
+    padding: 6.5rem 0 3.25rem;
+  }
+
+  .loc-facilities-list,
+  .loc-doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame-wrap,
+  .map-frame-wrap iframe {
+    min-height: 320px;
+  }
+}

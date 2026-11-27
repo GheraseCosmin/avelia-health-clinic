@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Journal | Avelia Health Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+</head>
+<body>
+  <header class="site-header is-editorial">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#memberships">Memberships</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary header-cta" data-open-booking>Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <main id="top">
+    <!-- Editorial Masthead (opens directly into the article) -->
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <div class="article-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#journal">Health Journal</a>
+            <span aria-hidden="true">/</span>
+            <span id="artBreadcrumbCat">Cardiology</span>
+          </div>
+
+          <h1 id="artTitle">Early heart screening</h1>
+          <p class="article-lead" id="artLead"></p>
+
+          <div class="article-byline">
+            <a id="bylineLink" href="doctor.html" class="byline-author">
+              <span class="byline-avatar">
+                <img id="bylineAvatar" src="" alt="">
+              </span>
+              <span>
+                <strong id="bylineName"></strong>
+                <span id="bylineRole"></span>
+              </span>
+            </a>
+            <span class="byline-meta tabular" id="artMeta"></span>
+          </div>
+
+          <figure class="article-hero-figure">
+            <img id="artHeroImg" src="" alt="">
+          </figure>
+        </div>
+      </header>
+
+      <!-- Main Reading Body + Sticky TOC & CTA Sidebar -->
+      <section class="article-body-section">
+        <div class="container article-layout">
+          <div class="article-prose">
+            <div class="takeaways-box">
+              <h2>Key clinical takeaways</h2>
+              <ul id="artTakeaways"></ul>
+            </div>
+
+            <div id="artProseBody"></div>
+
+            <div class="author-review-card">
+              <div class="author-review-photo">
+                <img id="reviewPhoto" src="" alt="">
+              </div>
+              <div>
+                <strong id="reviewName"></strong>
+                <p id="reviewBio"></p>
+                <a id="reviewProfileLink" href="doctor.html" class="author-review-link">View physician profile &amp; schedule →</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <div class="toc-card">
+              <h3>In this article</h3>
+              <ul class="toc-list" id="artToc"></ul>
+            </div>
+
+            <div class="sidebar-cta-card">
+              <h3 id="sidebarCtaTitle">Book preventive screening</h3>
+              <p id="sidebarCtaDesc"></p>
+              <button type="button" class="btn-primary" id="sidebarCtaBtn" data-open-booking style="width: 100%;">Book now</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </article>
+
+    <!-- More from Health Journal -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>More from Health Journal</h2>
+        </div>
+
+        <div class="more-articles-grid" id="moreArticlesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Health Journal</h3>
+          <ul>
+            <li><a href="article.html?slug=early-heart-screening-biomarkers">Early heart screening</a></li>
+            <li><a href="article.html?slug=deep-sleep-memory-metabolic-health">Deep sleep &amp; memory</a></li>
+            <li><a href="article.html?slug=winter-immunity-guide-canadian-families">Winter immunity guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="service.html?type=laboratory-testing">Laboratory Testing</a></li>
+            <li><a href="service.html?type=preventive-screenings">Preventive Screenings</a></li>
+            <li><a href="service.html?type=telemedicine-visits">Telemedicine Visits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Selected test or consultation</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Cardiology</option>
+              <option>Neurology &amp; Sleep</option>
+              <option>Family Medicine</option>
+              <option>Laboratory Testing</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:00</option>
+                <option>10:30</option>
+                <option>14:00</option>
+                <option>16:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm booking</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Booking reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="article.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

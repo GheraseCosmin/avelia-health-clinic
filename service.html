@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Service | Avelia Health Canada</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="service.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Avelia Health Home">
+        <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health" class="brand-logo-dark">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health" class="brand-logo-light">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#departments">Departments</a>
+        <a href="index.html#specialists">Specialists</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#memberships">Memberships</a>
+        <a href="index.html#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary header-cta" data-open-booking>Book appointment</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Service Hero -->
+    <section class="srv-hero">
+      <div class="container srv-hero-grid">
+        <div class="srv-hero-copy">
+          <div class="srv-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#services">Services</a>
+            <span aria-hidden="true">/</span>
+            <span id="srvBreadcrumbCurrent">Laboratory Testing</span>
+          </div>
+          <h1 id="srvHeroTitle">Laboratory Testing</h1>
+          <p id="srvHeroDesc"></p>
+          <button type="button" class="btn-primary" id="srvHeroCta" data-open-booking>Book this service</button>
+        </div>
+
+        <div class="srv-hero-media">
+          <img id="srvHeroImg" src="assets/images/srv-laboratory.jpg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- All 6 Services Switcher -->
+    <div class="srv-switcher-band">
+      <div class="container">
+        <nav class="srv-switcher-nav" id="srvSwitcherNav" aria-label="All medical services"></nav>
+      </div>
+    </div>
+
+    <!-- Filterable Clinical Catalog & Pricing Table -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Available panels, turnaround, and transparent CAD fees</h2>
+          <div class="segmented" id="srvCategoryTabs" role="tablist" aria-label="Filter service items"></div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>Test or procedure</th>
+                <th>Preparation</th>
+                <th>Turnaround</th>
+                <th>Standard fee</th>
+                <th>Member (-25%)</th>
+                <th>Booking</th>
+              </tr>
+            </thead>
+            <tbody id="srvTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preparation Steps & Insurance Coverage Matrix -->
+    <section class="section section-surface">
+      <div class="container prep-coverage-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 1.75rem;">
+            <h2>How to prepare before your visit</h2>
+          </div>
+          <ol class="prep-list" id="srvPrepList"></ol>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom: 1.75rem;">
+            <h2>Canadian coverage and reimbursement</h2>
+          </div>
+          <div class="coverage-table-wrap">
+            <table class="coverage-table">
+              <thead>
+                <tr>
+                  <th>Coverage source</th>
+                  <th>How it applies at Avelia Health</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Provincial plans (OHIP, RAMQ, MSP)</td>
+                  <td>Avelia operates as a private preventive clinic network complementing public coverage with zero multi-month waitlists.</td>
+                </tr>
+                <tr>
+                  <td>Private employer insurance &amp; HSA</td>
+                  <td>Eligible consultations, diagnostics, and psychology services receive automated itemized receipts in MyAvelia for fast claims.</td>
+                </tr>
+                <tr>
+                  <td>Avelia Memberships</td>
+                  <td>Members receive 25% savings on listed diagnostic fees plus unlimited 24/7 virtual care and priority booking.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Common service questions</h2>
+        </div>
+
+        <div class="faq-list" id="srvFaqList"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-band">
+      <div class="container closing-inner">
+        <div>
+          <h2>Reserve your appointment in 60 seconds</h2>
+          <p>Available across Toronto, Montreal, Ottawa, Vancouver, and Calgary, plus 24/7 virtual care nationwide.</p>
+        </div>
+        <button type="button" class="btn-primary" id="srvClosingCta" data-open-booking>Book now</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+          <p>Precision care, deeply human. Private preventive healthcare clinics and 24/7 virtual medicine across Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Clinical Services</h3>
+          <ul>
+            <li><a href="service.html?type=specialist-consultations">Specialist Consultations</a></li>
+            <li><a href="service.html?type=diagnostic-imaging">Diagnostic Imaging</a></li>
+            <li><a href="service.html?type=laboratory-testing">Laboratory Testing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Preventive &amp; Virtual</h3>
+          <ul>
+            <li><a href="service.html?type=preventive-screenings">Preventive Screenings</a></li>
+            <li><a href="service.html?type=telemedicine-visits">Telemedicine Visits</a></li>
+            <li><a href="service.html?type=minor-procedures">Minor Procedures</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="design-system.html">Design System</a></li>
+            <li><a href="assets.html">Brand Assets Library</a></li>
+            <li class="tabular"><a href="tel:18005552835">1-800-555-2835</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Avelia Health Canada. All rights reserved.</span>
+        <span>PHIPA · PIPEDA · Quebec Law 25 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book an appointment</h2>
+        <button type="button" class="modal-close" id="modalClose">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookCity">Clinic city</label>
+              <select id="bookCity" class="field-control">
+                <option>Toronto</option>
+                <option>Montreal</option>
+                <option>Ottawa</option>
+                <option>Vancouver</option>
+                <option>Calgary</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bookMode">Visit type</label>
+              <select id="bookMode" class="field-control">
+                <option>In-clinic</option>
+                <option>Virtual video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bookSpecialty">Selected test or service</label>
+            <select id="bookSpecialty" class="field-control">
+              <option>Specialist Consultations</option>
+              <option>Diagnostic Imaging</option>
+              <option>Laboratory Testing</option>
+              <option>Preventive Screenings</option>
+              <option>Telemedicine Visits</option>
+              <option>Minor Procedures</option>
+            </select>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookDate">Preferred date</label>
+              <input id="bookDate" type="date" class="field-control" required>
+            </div>
+            <div class="field-group">
+              <label for="bookTime">Time slot</label>
+              <select id="bookTime" class="field-control">
+                <option>09:00</option>
+                <option>10:30</option>
+                <option>14:00</option>
+                <option>16:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row">
+            <div class="field-group">
+              <label for="bookName">Full name</label>
+              <input id="bookName" type="text" class="field-control" placeholder="Alex Martin" required>
+            </div>
+            <div class="field-group">
+              <label for="bookEmail">Email address</label>
+              <input id="bookEmail" type="email" class="field-control" placeholder="alex@example.ca" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm booking</button>
+        </form>
+
+        <div class="booking-confirm" id="bookingConfirm" hidden>
+          <h3>Booking reserved</h3>
+          <p id="confirmDetails"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="service.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

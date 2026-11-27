@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avelia Health Brand Assets Library</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/avelia-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="design-system.html" class="brand-link" aria-label="Avelia Health Design System">
+        <img src="assets/logo/avelia-logo-primary.svg" alt="Avelia Health">
+      </a>
+
+      <nav class="main-nav" aria-label="Workspace navigation">
+        <a href="design-system.html">Design system</a>
+        <a href="design-system.html#colors">Colors</a>
+        <a href="design-system.html#components">Components</a>
+        <a href="design-system.html#architecture">Architecture</a>
+        <a href="assets.html" class="nav-active" aria-current="page">Brand assets</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="design-system.html" class="btn-subtle">Back to system</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="workbench-intro">
+      <div class="container">
+        <div class="intro-top">
+          <h1>Avelia Health Brand Assets</h1>
+          <p class="intro-copy">Art-directed photography, specialist portraits, 3D anatomical renders, and vector logos prepared for direct use across your Canadian clinic website.</p>
+        </div>
+
+        <div class="assets-toolbar">
+          <div class="segmented" role="tablist" aria-label="Filter assets by category">
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All assets</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="consultations">Consultations</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="specialists">Specialists</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="anatomy">3D Anatomy</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="logos">Logos</button>
+          </div>
+          <p class="assets-count tabular" id="assetsCount">Showing 13 of 13 brand assets</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="assets-section">
+      <div class="container">
+        <div class="assets-grid" id="assetsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo/avelia-logo-dark.svg" alt="Avelia Health">
+      <p>Avelia Health Brand Assets · Ready for web production and Figma</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <strong id="lbTitle">Asset preview</strong>
+        <button type="button" class="lightbox-close" id="lbClose">Close</button>
+      </div>
+      <div class="lightbox-stage" id="lbStage">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <span id="lbPath" class="tabular"></span>
+        <a id="lbDownload" href="" download class="btn-primary">Download asset</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+  <script src="assets.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>

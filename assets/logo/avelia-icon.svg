@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" fill="none" role="img" aria-label="Avelia Health Icon">
+  <defs>
+    <clipPath id="avelia-icon-clip">
+      <path d="M8 15C18 10 30 8 38 8C45 8 51 11 55 15C51 20 51 27 56 31C58 33 60 33 62 33C62 44 62 54 62 57C52 62 42 64 34 64C18 64 8 51 8 34V15Z"/>
+    </clipPath>
+  </defs>
+
+  <g transform="translate(2, 0)">
+    <g clip-path="url(#avelia-icon-clip)">
+      <path d="M0 0H36C41 12 41 24 36 36V70H0V0Z" fill="#0F3D3E"/>
+      <path d="M36 0H70V70H36V36C41 24 41 12 36 0Z" fill="#2A8C82"/>
+    </g>
+    <rect x="30" y="21" width="11" height="31" rx="2" fill="#FFFFFF"/>
+    <rect x="20" y="31" width="31" height="11" rx="2" fill="#FFFFFF"/>
+    <circle cx="58" cy="18" r="6.2" fill="#D96B43"/>
+  </g>
+</svg>
